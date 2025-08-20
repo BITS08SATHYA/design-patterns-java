@@ -2,6 +2,7 @@ package dev.sathya.SRP01;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.PrintStream;
 import java.net.URL;
 import java.util.ArrayList;
@@ -25,14 +26,14 @@ public class Journal {
         return String.join(System.lineSeparator(), entries);
     }
 
-    public void save(String fileName) throws FileNotFoundException {
-        try(PrintStream out = new PrintStream(fileName)) {
-            out.println(toString());
-        }
-    }
-
-    public void load(String fileName){}
-    public void load(URL url){}
+//    public void save(String fileName) throws FileNotFoundException {
+//        try(PrintStream out = new PrintStream(fileName)) {
+//            out.println(toString());
+//        }
+//    }
+//
+//    public void load(String fileName){}
+//    public void load(URL url){}
 }
 
 class Persistence{
@@ -42,21 +43,36 @@ class Persistence{
                            boolean overwrite) throws FileNotFoundException {
         if (overwrite || new File(fileName).exists()){
             try (PrintStream out = new PrintStream(fileName)){
-                out.println(toString());
+                out.println(journal.toString());
             }
         }
 
     }
 
+
+//    public Journal load(String fileName){
+//        return null;
+//    }
+//    public Journal load(URL url){
+//        return null;
+//    }
+
 }
 
 class Demo{
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
 
         Journal j = new Journal();
         j.addEntry("I cried today");
         j.addEntry("I ate a bug");
         System.out.println(j);
 
+        Persistence p = new Persistence();
+        String fileName = "journal.txt";
+        p.saveToFile(j, fileName, true);
+
+//        Runtime.getRuntime().exec("textEdit" + fileName);
+
     }
+
 }
