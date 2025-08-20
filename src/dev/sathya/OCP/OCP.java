@@ -86,20 +86,20 @@ class BetterFilter implements Filter<Product>{
     }
 }
 
-class AndSpecification implements Specification<T>{
-
-    private Specification<T> first, second;
-
-    public AndSpecification(Specification<T> first, Specification<T> second) {
-        this.first = first;
-        this.second = second;
-    }
-
-    @Override
-    public boolean isSatisfied(T item) {
-        return first.isSatisfied(item) && second.isSatisfied(item);
-    }
-}
+//class AndSpecification implements Specification<T>{
+//
+//    private Specification<T> first, second;
+//
+//    public AndSpecification(Specification<T> first, Specification<T> second) {
+//        this.first = first;
+//        this.second = second;
+//    }
+//
+//    @Override
+//    public boolean isSatisfied(T item) {
+//        return first.isSatisfied(item) && second.isSatisfied(item);
+//    }
+//}
 
 public class OCP {
 
